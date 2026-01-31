@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".github/workflows/dotnet-cd-prod.yml" />
+    <File Path=".github/workflows/dotnet-cd.yml" />
+    <File Path=".github/workflows/dotnet-ci.yml" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="RubberduckServices/RubberduckServices.csproj" />
+  <Project Path="rubberduckvba.client/rubberduckvba.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="rubberduckvba.database/rubberduckvba.database.csproj" />
+  <Project Path="rubberduckvba.Server/rubberduckvba.Server.csproj" />
+</Solution>

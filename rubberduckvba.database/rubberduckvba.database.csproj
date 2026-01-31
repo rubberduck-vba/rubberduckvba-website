@@ -1,0 +1,40 @@
+<Project Sdk="MSBuild.Sdk.SqlProj/4.0.0-beta.5">
+    <PropertyGroup>
+        <!-- <TargetFramework>netstandard2.1</TargetFramework> -->
+        <TargetFramework>net10.0</TargetFramework>
+        <SqlServerVersion>Sql150</SqlServerVersion>
+        <RecoveryMode>Simple</RecoveryMode>
+        <RunSqlCodeAnalysis>False</RunSqlCodeAnalysis>
+        <NoWarn>$(NoWarn);71501</NoWarn>
+        <SuppressTSqlWarnings>SQL71501</SuppressTSqlWarnings>
+        <TreatTSqlWarningsAsErrors>False</TreatTSqlWarningsAsErrors>
+        <!-- For additional properties that can be set here, please refer to https://github.com/rr-wfm/MSBuild.Sdk.SqlProj#model-properties -->
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- These packages adds additional code analysis rules -->
+        <!-- We recommend using these, but they can be removed if desired -->
+        <PackageReference Include="ErikEJ.DacFX.SqlServer.Rules" Version="1.2.0">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="ErikEJ.DacFX.TSQLSmellSCA" Version="1.2.0">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+
+        <!-- <PackageReference Include="Hangfire.SqlServer" Version="1.8.14" DacpacName="tools/install.sql" /> -->
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Remove="Views/HangfireJobState.sql" />
+        <None Include="Views/HangfireJobState.sql" />
+        <!-- <Content Remove="Schemas\Hangfire.sql" /> -->
+
+        <None Include="rubberduckvba.database.localdb.publish.xml" />
+    </ItemGroup>
+
+    <PropertyGroup>
+        <!-- Refer to https://github.com/rr-wfm/MSBuild.Sdk.SqlProj#publishing-support for supported publishing options -->
+    </PropertyGroup>
+</Project>

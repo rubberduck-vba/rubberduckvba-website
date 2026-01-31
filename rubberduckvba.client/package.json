@@ -53,5 +53,16 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "~5.8.3"
+  },
+  "engines": {
+    "node": "22 || 24"
+  },
+  "engineStrict": true,
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": "11",
+      "onFail": "warn"
+    }
   }
 }
