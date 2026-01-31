@@ -2,12 +2,12 @@
 AS 
 
 WITH meta_xmldoc AS (
-  SELECT [Field], [Value]    
+  SELECT [Field], [Value]
   FROM [hangfire].[Hash]
   WHERE [Key] = 'recurring-job:update_xmldoc_content'
 ),
 meta_tags AS (
-  SELECT [Field], [Value]    
+  SELECT [Field], [Value]
   FROM [hangfire].[Hash]
   WHERE [Key] = 'recurring-job:update_installer_downloads'
 ),
@@ -25,7 +25,7 @@ SELECT
     ,[NextExecution] = (SELECT [Value] FROM meta_tags WHERE [Field]='NextExecution')
 FROM (SELECT [Value] FROM meta_tags WHERE [Field]='LastJobId') src
 UNION ALL
-SELECT 
+SELECT
      [JobName] = 'update_xmldoc_content'
     ,[LastJobId] = src.[Value]
     ,[CreatedAt] = (SELECT [Value] FROM meta_xmldoc WHERE [Field]='CreatedAt')
